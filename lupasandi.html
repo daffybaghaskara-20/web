@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lupa Sandi - DESTiNaSI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .otp-inputs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .otp-box {
+      width: 48px;
+      height: 52px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: 800;
+      border-radius: 12px;
+      border: 1.5px solid #d9e3e0;
+      color: #183d38;
+      outline: none;
+      font-family: inherit;
+    }
+    .otp-box:focus {
+      border-color: #0c514a;
+      box-shadow: 0 0 0 3px rgba(12, 81, 74, 0.12);
+    }
+    .otp-info-text {
+      font-size: 13px;
+      color: #557570;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .success-box {
+      text-align: center;
+      padding: 12px 0;
+    }
+    .success-icon {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background-color: #eaf5f2;
+      color: #0c514a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <nav class="navbar">
+      <a href="indexx.html" class="brand-logo">DESTiNaSI</a>
+      <div class="nav-links">
+        <a href="indexx.html#beranda" class="nav-pill nav-pill-outline">Beranda</a>
+        <a href="indexx.html#destinasi" class="nav-pill nav-pill-outline">Destinasi</a>
+        <a href="indexx.html#pesanan" class="nav-pill nav-pill-outline">Pesanan</a>
+        <a href="login.html" class="nav-pill nav-pill-solid">Masuk</a>
+      </div>
+    </nav>
+
+    <hr class="header-divider">
+
+    <main class="login-page-grid">
+      <div class="login-banner-card">
+        <span class="login-banner-badge">DESTINASI • MALANG RAYA</span>
+        <div class="login-banner-content">
+          <h1 class="login-left-title">Atur ulang kata sandimu dengan mudah.</h1>
+          <p class="login-left-desc">Verifikasi kode OTP dan buat kata sandi baru untuk kembali memesan tiket wisata.</p>
+        </div>
+      </div>
+
+      <div class="login-form-card">
+        <!-- TAHAP 1: LUPA SANDI -->
+        <div id="stepEmail">
+          <h3 class="login-welcome-title">Lupa Sandi</h3>
+          <p class="login-welcome-subtitle">Masukkan email terdaftar untuk menerima kode OTP.</p>
+
+          <form id="forgotEmailForm" class="auth-form">
+            <div class="input-field-group">
+              <label for="forgotEmailInput">Email</label>
+              <input type="email" id="forgotEmailInput" class="input-control" placeholder="Masukkan Email..." required>
+            </div>
+
+            <button type="submit" class="btn-auth-submit">KIRIM KODE OTP</button>
+
+            <p class="auth-bottom-prompt">
+              <a href="login.html" class="register-link">Kembali ke Login</a>
+            </p>
+          </form>
+        </div>
+
+        <!-- TAHAP 2: VERIFIKASI KODE OTP & RESET SANDI -->
+        <div id="stepOtp" style="display:none;">
+          <h3 class="login-welcome-title">Verifikasi Kode OTP</h3>
+          <p class="otp-info-text">Kode OTP telah dikirim ke <strong id="targetEmailLabel">example@yahoo.com</strong></p>
+
+          <form id="verifyOtpForm" class="auth-form">
+            <div class="otp-inputs">
+              <input type="text" maxlength="1" class="otp-box" inputmode="numeric" required>
+              <input type="text" maxlength="1" class="otp-box" inputmode="numeric" required>
+              <input type="text" maxlength="1" class="otp-box" inputmode="numeric" required>
+              <input type="text" maxlength="1" class="otp-box" inputmode="numeric" required>
+            </div>
+
+            <div class="input-field-group">
+              <label for="newPasswordInput">Kata sandi baru</label>
+              <input type="password" id="newPasswordInput" class="input-control" placeholder="Masukkan Kata Sandi Baru..." required>
+            </div>
+
+            <div class="input-field-group">
+              <label for="confirmPasswordInput">Konfirmasi kata sandi baru</label>
+              <input type="password" id="confirmPasswordInput" class="input-control" placeholder="Konfirmasi Kata Sandi Baru..." required>
+            </div>
+
+            <button type="submit" class="btn-auth-submit">VERIFIKASI &amp; RESET</button>
+
+            <p class="auth-bottom-prompt">
+              <a href="#" id="backToEmailLink" class="register-link">Ganti Email</a>
+            </p>
+          </form>
+        </div>
+
+        <!-- TAHAP 3: VERIFIKASI BERHASIL -->
+        <div id="stepSuccess" style="display:none;">
+          <div class="success-box">
+            <div class="success-icon">&#10003;</div>
+            <h3 class="login-welcome-title">Verifikasi Berhasil</h3>
+            <p class="login-welcome-subtitle" style="margin-bottom:24px;">
+              Kata sandi Anda telah berhasil diperbarui. Silakan masuk kembali untuk melanjutkan.
+            </p>
+            <a href="login.html" class="btn-auth-submit" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;">LOGIN</a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

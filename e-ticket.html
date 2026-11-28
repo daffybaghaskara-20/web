@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Ticket - DESTiNaSI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="eticket-page-body">
+  <div class="page-wrapper eticket-wrapper">
+    <nav class="navbar">
+      <a href="indexx.html" class="brand-logo">DESTiNaSI</a>
+      <div class="nav-links">
+        <a href="indexx.html#beranda" class="nav-pill nav-pill-outline">Beranda</a>
+        <a href="indexx.html#destinasi" class="nav-pill nav-pill-outline">Destinasi</a>
+        <a href="profil.html" class="nav-pill nav-pill-solid" id="profileNavBtn">Profil</a>
+      </div>
+    </nav>
+
+    <hr class="header-divider">
+
+    <!-- Banner Berhasil -->
+    <section class="et-banner" id="paySuccessBanner">
+      <div class="et-banner-check">&#10003;</div>
+      <div class="et-banner-text">
+        <h1>Hore, Pembayaran Berhasil!</h1>
+        <p>
+          Pesanan tiket kamu sudah terkonfirmasi dan tercatat di Riwayat Pesanan pada halaman Profil. Tunjukkan kode QR di bawah ini saat tiba di tempat wisata.
+        </p>
+      </div>
+    </section>
+
+    <!-- Kartu Utama E-Ticket: QR di Kiri, Informasi di Kanan -->
+    <main class="et-main-card" id="eticketPrintable">
+      <div class="et-card-top">
+        <div>
+          <span class="et-badge-tag">E-TICKET RESMI</span>
+          <h2 class="et-booking-code" id="etCode">DST-000000</h2>
+        </div>
+        <span class="et-status-pill" id="etStatus">LUNAS • AKTIF</span>
+      </div>
+
+      <div class="et-split-content">
+        <!-- Kolom Kiri: Kode QR -->
+        <div class="et-qr-panel">
+          <div class="et-qr-frame">
+            <canvas id="etQrCanvas" width="176" height="176" aria-label="Kode QR Tiket"></canvas>
+          </div>
+          <p class="et-qr-note">Pindai kode QR ini di lokasi!</p>
+        </div>
+
+        <!-- Kolom Kanan: Informasi Detail Tiket -->
+        <div class="et-info-panel">
+          <div class="et-info-row">
+            <span class="et-info-label">Nama Pemesan</span>
+            <strong class="et-info-value" id="etName">-</strong>
+          </div>
+          <div class="et-info-row">
+            <span class="et-info-label">Destinasi</span>
+            <strong class="et-info-value" id="etDest">-</strong>
+          </div>
+          <div class="et-info-row">
+            <span class="et-info-label">Tanggal</span>
+            <strong class="et-info-value" id="etDate">-</strong>
+          </div>
+          <div class="et-info-row">
+            <span class="et-info-label">Jumlah Tiket</span>
+            <strong class="et-info-value" id="etQty">-</strong>
+          </div>
+          <div class="et-info-row">
+            <span class="et-info-label">Metode Bayar</span>
+            <strong class="et-info-value" id="etMethod">-</strong>
+          </div>
+          <div class="et-info-row et-info-total">
+            <span class="et-info-label">Total</span>
+            <strong class="et-info-value" id="etTotal">-</strong>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bagian Bawah: Langkah Selanjutnya -->
+    <section class="et-next-card">
+      <div class="et-next-header">
+        <h2>Langkah Selanjutnya</h2>
+        <p>
+          Kamu bisa langsung mencetak atau menyimpan halaman tiket ini, maupun melihat riwayat pemesanan di profil.
+        </p>
+      </div>
+
+      <div class="et-action-row">
+        <button type="button" id="btnPrintEticket" class="et-btn et-btn-primary">
+          Cetak / Simpan Tiket
+        </button>
+        <a href="profil.html" class="et-btn et-btn-secondary">
+          Lihat di Riwayat Profil
+        </a>
+        <a href="indexx.html" class="et-btn et-btn-secondary">
+          Kembali ke Beranda
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

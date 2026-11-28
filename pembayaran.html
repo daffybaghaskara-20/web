@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proses Pembayaran - DESTiNaSI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="payflow-body">
+  <div class="payflow-container">
+    <!-- PROSES PEMBAYARAN -->
+    <div id="payStep1">
+      <a href="indexx.html" class="payflow-back-link">&lt; Kembali ke Destinasi</a>
+      <h1 class="payflow-main-title">Proses Pembayaran</h1>
+
+      <div class="payflow-two-col">
+        <!-- Kartu Kiri: Data Pemesan & Metode Pembayaran -->
+        <section class="payflow-card">
+          <h2 class="payflow-card-heading">Detail Pemesan Tiket</h2>
+
+          <div class="payflow-field">
+            <label for="pfBuyerName">Nama Pemesan</label>
+            <input type="text" id="pfBuyerName" class="payflow-input" placeholder="Masukkan nama lengkap">
+          </div>
+
+          <div class="payflow-field">
+            <label for="pfVisitDate">Tanggal Kunjungan</label>
+            <input type="date" id="pfVisitDate" class="payflow-input">
+          </div>
+
+          <div class="payflow-field">
+            <label for="pfBuyerPhone">Nomor WhatsApp</label>
+            <input type="tel" id="pfBuyerPhone" class="payflow-input" placeholder="08123456789">
+          </div>
+
+          <div class="payflow-field">
+            <span class="payflow-label-bold">Pilih Metode Pembayaran</span>
+
+            <div class="payflow-radio-list" id="pfMethodList">
+              <label class="payflow-radio-row">
+                <input type="radio" name="pfMethod" value="qris">
+                <span>QRIS (Scan &amp; Bayar via GoPay, OVO, DANA, m-Banking)</span>
+              </label>
+
+              <label class="payflow-radio-row">
+                <input type="radio" name="pfMethod" value="va" checked>
+                <span>Transfer Bank / Virtual Account (BCA, Mandiri, BNI)</span>
+              </label>
+
+              <label class="payflow-radio-row">
+                <input type="radio" name="pfMethod" value="ewallet">
+                <span>E-Wallet Lainnya (ShopeePay / LinkAja / OVO / DANA / GoPay)</span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Kartu Kanan: Ringkasan Tiket & Tombol Lanjut -->
+        <aside class="payflow-card">
+          <h2 class="payflow-card-heading">Pesanan Anda</h2>
+
+          <div class="payflow-summary-line">
+            <span id="pfDestLabel">Tiket Wisata</span>
+            <strong id="pfSubtotalVal">Rp 0</strong>
+          </div>
+
+          <div class="payflow-summary-line">
+            <span>Biaya Layanan E-Ticket</span>
+            <strong id="pfFeeVal">Rp 0</strong>
+          </div>
+
+          <hr class="payflow-divider">
+
+          <div class="payflow-summary-total">
+            <span>Total</span>
+            <strong id="pfTotalVal">Rp 0</strong>
+          </div>
+
+          <button type="button" id="btnLanjutPembayaran" class="payflow-btn-red">
+            LANJUT PEMBAYARAN
+          </button>
+        </aside>
+      </div>
+    </div>
+
+    <!--SELESAIKAN PEMBAYARAN ANDA -->
+    <div id="payStep2" style="display: none;">
+      <a href="#" id="btnBackToStep1" class="payflow-back-link">&larr; Kembali ke Proses Pembayaran</a>
+      <h1 class="payflow-main-title">Selesaikan Pembayaran Anda</h1>
+
+      <section class="payflow-card payflow-confirm-card">
+        <div class="payflow-confirm-method" id="pfConfirmMethodTitle">Transfer Bank / Virtual Account</div>
+        <div class="payflow-confirm-amount" id="pfConfirmAmount">Rp 0</div>
+
+        <div class="payflow-detail-box">
+          <div class="payflow-detail-row">
+            <span id="pfDetailKey1">Bank Tujuan:</span>
+            <strong id="pfDetailVal1">BCA Virtual Account</strong>
+          </div>
+          <div class="payflow-detail-row">
+            <span id="pfDetailKey2">Nomor VA:</span>
+            <strong id="pfDetailVal2">8801234567890123</strong>
+          </div>
+          <div class="payflow-detail-row">
+            <span>Nama Penerima:</span>
+            <strong>DESTiNaSI Official</strong>
+          </div>
+        </div>
+
+        <p class="payflow-instruction-text" id="pfInstructionText">
+          Lakukan pembayaran sesuai total tagihan di atas sebelum tiket diterbitkan.
+        </p>
+
+        <button type="button" id="btnCekStatusBayar" class="payflow-btn-red payflow-btn-sm">
+          Cek Status Pembayaran
+        </button>
+      </section>
+    </div>
+  </div>
+
+  <!-- MODAL PEMBAYARAN BERHASIL -->
+  <div class="payflow-modal-backdrop" id="paySuccessModal">
+    <div class="payflow-modal-box">
+      <div class="payflow-check-circle">&#10003;</div>
+      <h2 class="payflow-modal-title">Pembayaran Berhasil!</h2>
+      <p class="payflow-modal-desc">
+        Terima kasih, pembayaran tiket Anda telah dikonfirmasi dan e-ticket siap dilihat di halaman pesanan.
+      </p>
+      <a href="profil.html" id="btnLihatPesananSaya" class="payflow-btn-navy">
+        Lihat Pesanan Saya
+      </a>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
