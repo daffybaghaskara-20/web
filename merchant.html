@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -180,4 +181,188 @@
 
   <script src="merchant.js"></script>
 </body>
+=======
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DESTiNaSI - Local Merchant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="merchant.css">
+</head>
+<body>
+  <div class="merchant-wrapper">
+    <nav class="merchant-navbar">
+      <div class="merchant-brand-group">
+        <a href="indexx.html" class="merchant-logo">DESTiNaSI</a>
+        <span class="merchant-badge">LOCAL MERCHANT</span>
+      </div>
+
+      <div class="merchant-nav-actions">
+        <a href="indexx.html" class="m-pill m-pill-outline">Halaman Utama</a>
+        <button type="button" id="btnOpenRegisterMerchant" class="m-pill m-pill-outline">Daftar / Masuk Merchant</button>
+        <button type="button" id="btnSwitchMerchant" class="m-pill m-pill-outline" style="display: none;">Keluar Akun</button>
+        <button type="button" id="btnNotifBell" class="m-pill m-pill-solid" aria-label="Notifikasi pembayaran">
+          Notifikasi <span id="notifCountBadge" class="notif-count">0</span>
+        </button>
+      </div>
+    </nav>
+
+    <header class="merchant-hero">
+      <div>
+        <span class="hero-kicker">AKSES TERBATAS KHUSUS LOKASI MILIK MERCHANT</span>
+        <h1 id="merchantDisplayName">Belum Ada Akun Merchant</h1>
+        <p id="merchantDisplayMeta">Daftar atau masuk sebagai Local Merchant untuk mengelola 1 lokasi wisata milik Anda, mengatur harga tiketnya, dan menerima notifikasi pembayaran khusus lokasi tersebut.</p>
+      </div>
+      <div class="merchant-stats">
+        <div class="stat-box">
+          <span class="stat-label">Lokasi Saya</span>
+          <strong id="statDestCount">0</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Pesanan Lokasi Ini</span>
+          <strong id="statOrderCount">0</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">QR Terverifikasi</span>
+          <strong id="statVerifiedCount">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <div id="paymentNotifBanner" class="notif-banner" style="display: none;">
+      <div class="notif-banner-text">
+        <strong>Notifikasi Pembayaran Sukses</strong>
+        <p id="latestNotifText">Ada pembayaran tiket masuk untuk lokasi Anda.</p>
+      </div>
+      <button type="button" id="btnDismissNotif" class="m-btn-sm">Tandai Dibaca</button>
+    </div>
+
+    <div id="merchantLockedNotice" class="m-card" style="text-align: center; padding: 38px 24px; margin-bottom: 24px;">
+      <h2 class="m-card-title">Masuk atau Daftar Akun Local Merchant</h2>
+      <p class="m-card-desc" style="max-width: 540px; margin: 8px auto 20px;">
+        Berbeda dengan Admin yang mengelola seluruh sistem, Local Merchant hanya bisa mengatur destinasi/jasa miliknya sendiri dan hanya menerima notifikasi pembayaran yang masuk ke lokasi miliknya.
+      </p>
+      <button type="button" id="btnCenterRegisterMerchant" class="m-btn-primary">Daftar / Masuk Merchant</button>
+    </div>
+
+    <main id="merchantDashboardMain" class="merchant-grid" style="display: none;">
+      <section class="m-card">
+        <h2 class="m-card-title">Atur Lokasi &amp; Harga Tiket Milik Saya</h2>
+        <p class="m-card-desc">Anda hanya dapat mengubah detail &amp; harga tiket untuk lokasi wisata milik Anda sendiri (sinkron otomatis ke <code>indexx.html</code>).</p>
+
+        <form id="destinationForm" class="m-form">
+          <div class="m-form-row">
+            <div class="m-field">
+              <label for="destNameInput">Nama Lokasi Wisata / Jasa Milik Saya</label>
+              <input type="text" id="destNameInput" placeholder="Contoh: Hutan pinus" required>
+            </div>
+            <div class="m-field">
+              <label for="destCategoryInput">Jenis Layanan</label>
+              <select id="destCategoryInput">
+                <option value="Destinasi Wisata">Destinasi Wisata</option>
+                <option value="Jasa & Paket Wisata">Jasa &amp; Paket Wisata</option>
+                <option value="Wahana & Edukasi">Wahana &amp; Edukasi</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="m-form-row">
+            <div class="m-field">
+              <label for="destPriceInput">Harga Tiket Lokasi Ini (Rp)</label>
+              <input type="number" id="destPriceInput" min="0" step="1000" placeholder="25000" required>
+            </div>
+            <div class="m-field">
+              <label for="destLocationInput">Lokasi / Wilayah</label>
+              <input type="text" id="destLocationInput" placeholder="Contoh: Dau, Kab. Malang" required>
+            </div>
+          </div>
+
+          <div class="m-field">
+            <label for="destServiceNoteInput">Jasa / Fasilitas Tambahan di Lokasi Ini</label>
+            <input type="text" id="destServiceNoteInput" placeholder="Contoh: Sewa hammock, pemandu foto, area parkir">
+          </div>
+
+          <div class="m-form-actions">
+            <button type="submit" id="btnSaveDestination" class="m-btn-primary">Simpan Perubahan Lokasi Saya</button>
+            <button type="button" id="btnSimulatePayment" class="m-btn-secondary">Simulasi Bayar ke Lokasi Ini</button>
+          </div>
+        </form>
+
+        <div class="m-table-wrap">
+          <table class="m-table">
+            <thead>
+              <tr>
+                <th>Lokasi Milik Saya</th>
+                <th>Jasa / Layanan</th>
+                <th>Harga Tiket</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="merchantDestTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="m-card">
+        <h2 class="m-card-title">Pesanan &amp; Verifikasi QR Lokasi Ini</h2>
+        <p class="m-card-desc">Pembayaran dan kode QR yang muncul di sini khusus untuk lokasi milik Anda saja.</p>
+
+        <form id="qrVerifyForm" class="qr-verify-box">
+          <label for="qrCodeInput">Verifikasi Kode QR Tiket Pengunjung</label>
+          <div class="qr-input-group">
+            <input type="text" id="qrCodeInput" placeholder="Masukkan kode QR, misal: DST-123456" required>
+            <button type="submit" class="m-btn-primary">Verifikasi QR</button>
+          </div>
+          <p id="qrVerifyFeedback" class="qr-feedback" aria-live="polite"></p>
+        </form>
+
+        <h3 class="m-subtitle">Pesanan Masuk ke Lokasi Saya</h3>
+        <div id="merchantOrdersList" class="merchant-orders-list"></div>
+
+        <h3 class="m-subtitle" style="margin-top: 24px;">Notifikasi Pembayaran Sukses (Lokasi Saya)</h3>
+        <div id="merchantNotifList" class="merchant-notif-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal Daftar / Masuk Akun Merchant -->
+  <div id="registerMerchantModal" class="m-modal-backdrop" aria-hidden="true">
+    <div class="m-modal-card">
+      <button type="button" id="btnCloseRegisterModal" class="m-modal-close" aria-label="Tutup">&times;</button>
+      <h2 class="m-card-title">Daftar / Masuk Local Merchant</h2>
+      <p class="m-card-desc">Setiap akun merchant terikat ke satu lokasi wisata/jasa miliknya sendiri.</p>
+
+      <form id="merchantRegisterForm" class="m-form">
+        <div class="m-field">
+          <label for="mOwnerName">Nama Pengelola</label>
+          <input type="text" id="mOwnerName" placeholder="Nama lengkap pengelola" required>
+        </div>
+        <div class="m-field">
+          <label for="mBusinessName">Nama Lokasi Wisata / Usaha Milik Anda</label>
+          <input type="text" id="mBusinessName" placeholder="Contoh: Hutan pinus" required>
+        </div>
+        <div class="m-field">
+          <label for="mEmail">Email Merchant</label>
+          <input type="email" id="mEmail" placeholder="merchant@destinasi.id" required>
+        </div>
+        <div class="m-field">
+          <label for="mPhone">Nomor WhatsApp</label>
+          <input type="tel" id="mPhone" placeholder="081234567890" required>
+        </div>
+        <div class="m-field">
+          <label for="mPassword">Kata Sandi</label>
+          <input type="password" id="mPassword" minlength="4" placeholder="Minimal 4 karakter" required>
+        </div>
+        <button type="submit" class="m-btn-primary">Masuk ke Lokasi Saya</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="merchant.js"></script>
+</body>
+>>>>>>> 6fddd859a51a24c4b56a3287b96bf78b56b83800
 </html>
