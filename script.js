@@ -291,7 +291,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Tombol "Cari tiket wisata"
   const heroBtn = document.querySelector('.hero-button');
   if (heroBtn) {
     heroBtn.addEventListener('click', (e) => {
@@ -301,7 +300,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Form daftar
   const registerForm = document.getElementById('registerForm');
   if (registerForm) {
     const regPwdInput = document.getElementById('regPasswordInput');
@@ -335,7 +333,7 @@ document.addEventListener('DOMContentLoaded', () => {
       localStorage.setItem('destinasi_user', JSON.stringify({ name: fullName }));
       showToast('Pendaftaran berhasil! Mengalihkan ke Beranda...');
       setTimeout(() => {
-        window.location.href = 'indexx.html';
+        window.location.href = 'index.html';
       }, 1200);
     });
   }
